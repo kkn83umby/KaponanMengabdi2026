@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program Kerja - KKN UMBY 2026</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght=300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* RESET & BASE STYLES */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { color: #333; background-color: #fff; line-height: 1.6; }
+        .container { width: 95%; max-width: 1200px; margin: 0 auto; }
+        .text-center { text-align: center; }
+        .text-blue { color: #0a2553; }
+        
+        .section { padding: 60px 0; }
+        .section-gray { background-color: #f8fafd; }
+        .section-tag { font-size: 0.8rem; font-weight: 700; color: #3b82f6; letter-spacing: 1px; text-transform: uppercase; }
+        .section-title { font-size: 2rem; color: #0a2553; margin-top: 5px; font-weight: 700; }
+        .underline { width: 50px; height: 3px; background-color: #ffcc00; margin: 10px auto 30px auto; border-radius: 2px; }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: #0a2553;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; font-size: 1.2rem; }
+        .logo img { width: 40px; height: 40px; object-fit: contain; }
+        .logo a {
+            display: flex;
+            align-items: center;
+            gap: 10px; /* Jarak antara logo dan tulisan */
+            text-decoration: none; /* Menghilangkan garis bawah */
+            color: inherit; /* Mengikuti warna teks parent */
+        }
+
+        .logo a:hover {
+            opacity: 0.9;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #b0c4de;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #fff;
+            border-bottom: 2px solid #ffcc00;
+            padding-bottom: 5px;
+        }
+
+        /* STYLES SIDEBAR MOBILE NAVIGASI */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .sidebar-mobile {
+            position: fixed;
+            top: 0;
+            right: -280px;
+            width: 280px;
+            height: 100vh;
+            background-color: #0a2553;
+            z-index: 2000;
+            box-shadow: -5px 0 25px rgba(0,0,0,0.3);
+            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-mobile.active {
+            right: 0;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .sidebar-logo img {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+        }
+
+        .sidebar-close {
+            background: none;
+            border: none;
+            color: #b0c4de;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .sidebar-close:hover {
+            color: #ffcc00;
+        }
+
+        .sidebar-links {
+            list-style: none;
+            padding: 20px 0;
+            margin: 0;
+            overflow-y: auto;
+        }
+
+        .sidebar-links li a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 25px;
+            color: #b0c4de;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .sidebar-links li a i {
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .sidebar-links li a:hover,
+        .sidebar-links li a.active {
+            color: #ffcc00;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid #ffcc00;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(2px);
+            z-index: 1999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* PAGE HEADER */
+        .page-header { background-color: #003399; color: #fff; padding: 60px 0; text-align: center; }
+        .page-header h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 10px; }
+        .page-header p { color: #e2e8f0; font-size: 1rem; }
+
+        /* PROKER DETAILED ROWS */
+        .proker-row-detail { background: #fff; padding: 40px; border-radius: 16px; border: 1px solid #eef2f6; box-shadow: 0 5px 25px rgba(0,0,0,0.03); margin-bottom: 30px; display: flex; gap: 30px; align-items: flex-start; text-align: left; }
+        .proker-icon-side { background: #f1f5f9; width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #0a2553; flex-shrink: 0; }
+        .proker-content-side h3 { color: #0a2553; font-size: 1.4rem; margin-bottom: 8px; font-weight: 700; }
+        .proker-content-side .badge-pilar { display: inline-block; padding: 3px 12px; background: #e0f2fe; color: #0369a1; font-size: 0.75rem; font-weight: 700; border-radius: 20px; margin-bottom: 15px; text-transform: uppercase; }
+        .proker-content-side p { color: #475569; margin-bottom: 15px; font-size: 0.95rem; }
+        .target-list { padding-left: 20px; color: #64748b; font-size: 0.9rem; }
+        .target-list li { margin-bottom: 6px; }
+
+        /* FOOTER */
+        .footer-complex { background-color: #002566; color: #ffffff; padding: 50px 0; font-size: 0.9rem; }
+        .footer-container { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 30px; }
+        .footer-brand { display: flex; align-items: center; gap: 15px; flex: 1; min-width: 280px; }
+        .footer-logo { width: 60px; height: auto; object-fit: contain; }
+        .footer-brand-text h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 5px; }
+        .footer-brand-text p { font-size: 0.85rem; color: #cbd5e1; margin: 0; }
+        .footer-nav-section { flex: 1; min-width: 250px; }
+        .footer-nav-section h4 { font-size: 1rem; font-weight: 700; margin-bottom: 12px; }
+        .footer-links-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 20px; }
+        .footer-links-grid a { color: #ffffff; text-decoration: none; font-size: 0.88rem; }
+        .footer-links-grid a:hover { color: #ffcc00; }
+        .footer-copyright { text-align: left; flex: 1; min-width: 240px; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) { 
+            .nav-links { display: none; } 
+            .mobile-toggle { display: block; }
+            .proker-row-detail { flex-direction: column; padding: 25px; } 
+            .footer-container { flex-direction: column; gap: 35px; } 
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="logokkn.png" alt="Logo KKN">
+                    <span>KAPONAN MENGABDI 2026</span>
+                </a>
+            </div>
+            
+            <!-- DESKTOP NAV LINKS -->
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="tentang.html">Tentang</a></li>
+                <li><a href="profil.html">Profil Desa</a></li>
+                <li><a href="proker.html" class="active">Program Kerja</a></li>
+                <li><a href="struktur.html">Struktur</a></li>
+                <li><a href="galeri.html">Galeri</a></li>
+                <li><a href="index.html#kontak-kami">Kontak</a></li>
+            </ul>
+
+            <!-- MOBILE HAMBURGER BUTTON -->
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Open Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- SIDEBAR MOBILE NAVIGASI -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="sidebar-mobile" id="sidebarMobile">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <img src="logokkn.png" alt="Logo KKN">
+                <span>KAPONAN 2026</span>
+            </div>
+            <button class="sidebar-close" id="sidebarClose" aria-label="Close Menu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <ul class="sidebar-links">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="tentang.html"><i class="fas fa-info-circle"></i> Tentang</a></li>
+            <li><a href="profil.html"><i class="fas fa-map-marked-alt"></i> Profil Desa</a></li>
+            <li><a href="proker.html" class="active"><i class="fas fa-tasks"></i> Program Kerja</a></li>
+            <li><a href="struktur.html"><i class="fas fa-sitemap"></i> Struktur</a></li>
+            <li><a href="galeri.html"><i class="fas fa-images"></i> Galeri</a></li>
+            <li><a href="index.html#kontak-kami" id="sidebarKontakLink"><i class="fas fa-envelope"></i> Kontak</a></li>
+        </ul>
+    </aside>
+
+    <!-- PAGE HEADER -->
+    <header class="page-header">
+        <div class="container">
+            <h1>Rencana Program Kerja</h1>
+            <p>Manifesto Program Pengabdian KKN 83 UMBY Untuk Kemajuan Dusun Kaponan</p>
+        </div>
+    </header>
+
+    <!-- LIST PROGRAM KERJA -->
+    <section class="section section-gray">
+        <div class="container" style="max-width: 900px;">
+            
+            <!-- PILLAR 1 -->
+            <div class="proker-row-detail">
+                <div class="proker-icon-side"><i class="fas fa-brain"></i></div>
+                <div class="proker-content-side">
+                    <span class="badge-pilar">Proker 1</span>
+                    <h3>Pengenalan Emosi pada Anak</h3>
+                    <p>Mengedukasi anak untuk mengenali, mengekspresikan, dan mengelola emosi dalam kehidupan sehari-hari.</p>
+                    <ul class="target-list">
+                        <li>Sosialisasi interaktif</li>
+                        <li>Storytelling</li>
+                        <li>Permainan edukatif</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- PILLAR 2 -->
+            <div class="proker-row-detail">
+                <div class="proker-icon-side"><i class="fas fa-hands-holding-child"></i></div>
+                <div class="proker-content-side">
+                    <span class="badge-pilar">Proker 2</span>
+                    <h3>Edukasi Pola Asuh Positif bagi Orang Tua</h3>
+                    <p>Mengedukasi orang tua mengenai pola asuh positif untuk mendukung tumbuh kembang anak secara optimal.</p>
+                    <ul class="target-list">
+                        <li>Penyuluhan</li>
+                        <li>Tanya jawab</li>
+                        <li>Diskusi</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- PILLAR 3 -->
+            <div class="proker-row-detail">
+                <div class="proker-icon-side"><i class="fas fa-shield-halved"></i></div>
+                <div class="proker-content-side">
+                    <span class="badge-pilar">Proker 3</span>
+                    <h3>Literasi Digital tentang Informasi Hoaks</h3>
+                    <p>Mengedukasi masyarakat dalam mengenali hoaks, memverifikasi informasi, dan bermedia digital secara bijak.</p>
+                    <ul class="target-list">
+                        <li>Sosialisasi</li>
+                        <li>Simulasi identifikasi hoaks</li>
+                        <li>Diskusi</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- PILLAR 4 -->
+            <div class="proker-row-detail">
+                <div class="proker-icon-side"><i class="fas fa-bottle-droplet"></i></div>
+                <div class="proker-content-side">
+                    <span class="badge-pilar">Proker 4</span>
+                    <h3>Pelatihan Pembuatan Pupuk Organik Cair (POC)</h3>
+                    <p>Mengedukasi masyarakat dalam mengolah limbah rumah tangga menjadi pupuk organik cair yang ramah lingkungan.</p>
+                    <ul class="target-list">
+                        <li>Penyuluhan</li>
+                        <li>Demonstrasi pembuatan pupuk organik cair</li>
+                        <li>Praktik bersama</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-complex">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <img src="logokkn.png" alt="Logo KKN Universitas" class="footer-logo">
+                <div class="footer-brand-text">
+                    <h3>KAPONAN MENGABDI 2026</h3>
+                    <p>Bersama Mengabdi dan Membangun Masyarakat yang Lebih Baik</p>
+                </div>
+            </div>
+            <div class="footer-nav-section">
+                <h4>Navigasi</h4>
+                <div class="footer-links-grid">
+                    <a href="index.html">Home</a>
+                    <a href="tentang.html">Tentang</a>
+                    <a href="profil.html">Profil Desa</a>
+                    <a href="proker.html">Program Kerja</a>
+                    <a href="struktur.html">Struktur</a>
+                    <a href="galeri.html">Galeri</a>
+                    <a href="index.html#kontak-kami">Kontak</a>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <h4>&copy; KKN 83 Universitas Mercu Buana Yogyakarta</h4>
+                <p>Dusun Kaponan 2026</p>
+                <p>All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT JAVASCRIPT UNTUK INTERAKSI SIDEBAR MOBILE -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileToggle = document.getElementById('mobileToggle');
+            const sidebarClose = document.getElementById('sidebarClose');
+            const sidebarMobile = document.getElementById('sidebarMobile');
+            const sidebarOverlay = document.getElementById('sidebarOverlay');
+            const sidebarKontakLink = document.getElementById('sidebarKontakLink');
+
+            function openSidebar() {
+                sidebarMobile.classList.add('active');
+                sidebarOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeSidebar() {
+                sidebarMobile.classList.remove('active');
+                sidebarOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            mobileToggle.addEventListener('click', openSidebar);
+            sidebarClose.addEventListener('click', closeSidebar);
+            sidebarOverlay.addEventListener('click', closeSidebar);
+
+            if (sidebarKontakLink) {
+                sidebarKontakLink.addEventListener('click', closeSidebar);
+            }
+        });
+    </script>
+</body>
+</html>

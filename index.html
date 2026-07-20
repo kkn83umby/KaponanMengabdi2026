@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KKN UMBY 2026 - DUSUN KAPONAN</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght=300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            color: #333;
+            background-color: #fff;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* UTILITIES */
+        .text-center { text-align: center; }
+        .text-yellow { color: #ffcc00; }
+        .text-blue { color: #0a2553; }
+        .max-w-md { max-width: 700px; margin: 0 auto; }
+        .mt-4 { margin-top: 2rem; }
+
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-gray {
+            background-color: #f8fafd;
+        }
+        #bagian-struktur {
+            padding-top: 120px; /* Memberikan spasi atas khusus untuk area struktur */
+        }
+
+        .section-tag {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #3b82f6;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #0a2553;
+            margin-top: 5px;
+            font-weight: 700;
+        }
+
+        .underline {
+            width: 50px;
+            height: 3px;
+            background-color: #ffcc00;
+            margin: 10px auto 20px auto;
+            border-radius: 2px;
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s ease;
+        }
+
+        .btn-yellow {
+            background-color: #ffcc00;
+            color: #0a2553;
+        }
+
+        .btn-yellow:hover {
+            background-color: #e6b800;
+        }
+
+        .btn-blue {
+            background-color: #0a2553;
+            color: #fff;
+        }
+
+        .btn-blue:hover {
+            background-color: #071b3d;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: #0a2553;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .logo img {
+            width: 40px;          
+            height: 40px;         
+            object-fit: contain;  
+        }
+        .logo a {
+            display: flex;
+            align-items: center;
+            gap: 10px; /* Jarak antara logo dan tulisan */
+            text-decoration: none; /* Menghilangkan garis bawah */
+            color: inherit; /* Mengikuti warna teks parent */
+        }
+
+        .logo a:hover {
+            opacity: 0.9;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #b0c4de;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #fff;
+            border-bottom: 2px solid #ffcc00;
+            padding-bottom: 5px;
+        }
+
+        /* STYLES SIDEBAR MOBILE NAVIGASI */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .sidebar-mobile {
+            position: fixed;
+            top: 0;
+            right: -280px;
+            width: 280px;
+            height: 100vh;
+            background-color: #0a2553;
+            z-index: 2000;
+            box-shadow: -5px 0 25px rgba(0,0,0,0.3);
+            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-mobile.active {
+            right: 0;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .sidebar-logo img {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+        }
+
+        .sidebar-close {
+            background: none;
+            border: none;
+            color: #b0c4de;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .sidebar-close:hover {
+            color: #ffcc00;
+        }
+
+        .sidebar-links {
+            list-style: none;
+            padding: 20px 0;
+            margin: 0;
+            overflow-y: auto;
+        }
+
+        .sidebar-links li a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 25px;
+            color: #b0c4de;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .sidebar-links li a i {
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .sidebar-links li a:hover,
+        .sidebar-links li a.active {
+            color: #ffcc00;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid #ffcc00;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(2px);
+            z-index: 1999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background-color: #003399; 
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 480px; 
+        }
+
+        .hero-text-wrapper {
+            flex: 1;
+            max-width: 50%;
+            padding: 80px 0 80px 5%; 
+            z-index: 5;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            line-height: 1.2;
+            margin: 15px 0;
+            font-weight: 700;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: #e2e8f0;
+        }
+
+        .hero-image-wrapper {
+            flex: 1;
+            height: 100%;
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 75%; 
+            display: flex;
+            justify-content: flex-end; 
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,1) 45%);
+            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,1) 45%);
+        }
+
+        .hero-img {
+            height: 100%;
+            width: 120%; 
+            object-fit: cover;
+            object-position: right center; 
+        }
+
+        /* STYLE TAMBAHAN: PROFIL DESA */
+        .profil-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-top: 40px;
+            text-align: left;
+        }
+        .profil-text-box {
+            flex: 1;
+        }
+        .profil-text-box h3 {
+            color: #0a2553;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .profil-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            flex: 1;
+        }
+        .stat-card-desa {
+            background: #f8fafd;
+            padding: 25px 20px;
+            border-radius: 12px;
+            border: 1px solid #eef2f6;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .stat-card-desa:hover {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+        .stat-card-desa i {
+            font-size: 2rem;
+            color: #3b82f6;
+            margin-bottom: 12px;
+        }
+        .stat-card-desa h4 {
+            font-size: 1.1rem;
+            color: #0a2553;
+            margin-bottom: 4px;
+        }
+        .stat-card-desa p {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        /* STYLE TAMBAHAN: PROGRAM KERJA */
+        .proker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        .proker-card {
+            background: #fff;
+            padding: 30px 20px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.04);
+            border: 1px solid #eef2f6;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .proker-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        }
+        .proker-icon-wrapper {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            color: #0a2553;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 20px auto;
+            transition: 0.3s;
+        }
+        .proker-card:hover .proker-icon-wrapper {
+            background: #0a2553;
+            color: #fff;
+        }
+        .proker-card h3 {
+            font-size: 1.15rem;
+            color: #0a2553;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .proker-card p {
+            font-size: 0.88rem;
+            color: #64748b;
+        }
+
+        /* STRUKTUR ORGANISASI TREE ARCHITECTURE */
+        .org-chart-new {
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+            align-items: center;
+            margin-top: 40px;
+            position: relative;
+        }
+
+        .level-row {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            width: 100%;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .member-card-new {
+            background: #fff;
+            border-radius: 16px;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            text-align: center;
+            width: 260px;
+            overflow: hidden;
+            border: 1px solid #f0f4f8;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .member-card-new:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+
+        .member-photo-frame {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            background-color: #e2e8f0;
+            border-bottom: 4px solid #f0f4f8;
+        }
+
+        .member-details {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 15px;
+        }
+
+        .member-role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background-color: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .member-details h3, .member-details h4 {
+            font-size: 1.1rem;
+            color: #0a2553;
+            font-weight: 700;
+            margin: 0 0 4px 0;
+            line-height: 1.3;
+        }
+
+        .member-details .nim-text {
+            font-size: 0.85rem;
+            color: #475569;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        .member-details .prodi-text {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin: 2px 0 0 0;
+        }
+
+        /* GALERI SECTION */
+        .grid-4 {
+            display: grid;
+            gap: 20px;
+            margin-top: 40px;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        }
+
+        .galeri-item {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #eef2f6;
+        }
+
+        .galeri-item img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: contain;
+            background-color: #f1f5f9;
+            display: block;
+        }
+
+        .galeri-desc {
+            padding: 12px 10px;
+            font-size: 0.85rem;
+            color: #475569;
+            font-weight: 500;
+            margin: 0;
+            text-align: center;
+            border-top: 1px solid #f1f5f9;
+            background-color: #fff;
+        }
+
+        /* KONTAK SECTION */
+        .kontak-grid-new {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .kontak-card-new {
+            background: #fff;
+            border-radius: 12px;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            min-width: 240px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            border: 1px solid #eef2f6;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .kontak-card-new:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border-color: #3b82f6;
+        }
+
+        .kontak-icon-new {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            background-color: #f1f5f9;
+            color: #0a2553;
+        }
+
+        .kontak-info-text h4 {
+            font-size: 0.9rem;
+            color: #333;
+            margin: 0;
+        }
+
+        .kontak-info-text p {
+            font-size: 0.8rem;
+            color: #666;
+            margin: 0;
+        }
+
+        .kontak-card-new:hover .kontak-icon-new {
+            background-color: #0a2553;
+            color: #fff;
+            transition: 0.3s;
+        }
+
+        /* FOOTER */
+        .footer-complex { background-color: #002566; color: #ffffff; padding: 50px 0; font-size: 0.9rem; margin-top: 5px; }
+        .footer-container { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 30px; }
+        .footer-brand { display: flex; align-items: center; gap: 15px; flex: 1; min-width: 280px; }
+        .footer-logo { width: 60px; height: auto; object-fit: contain; }
+        .footer-brand-text h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 5px; }
+        .footer-brand-text p { font-size: 0.85rem; color: #cbd5e1; margin: 0; }
+        .footer-nav-section { flex: 1; min-width: 250px; }
+        .footer-nav-section h4 { font-size: 1rem; font-weight: 700; margin-bottom: 12px; }
+        .footer-links-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 20px; }
+        .footer-links-grid a { color: #ffffff; text-decoration: none; font-size: 0.88rem; }
+        .footer-links-grid a:hover { color: #ffcc00; }
+        .footer-copyright { text-align: left; flex: 1; min-width: 240px; }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 992px) {
+            .hero { flex-direction: column; min-height: auto; background-color: #003399; }
+            .hero-text-wrapper { max-width: 100%; width: 100%; padding: 60px 5%; text-align: center; }
+            .hero-image-wrapper { position: relative; width: 100%; height: 300px; -webkit-mask-image: linear-gradient(to top, transparent 0%, rgba(0,0,0,1) 30%); mask-image: linear-gradient(to top, transparent 0%, rgba(0,0,0,1) 30%); }
+            .hero-img { width: 100%; }
+            .profil-wrapper { flex-direction: column; text-align: center; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: block; }
+            .hero-content h1 { font-size: 2.2rem; }
+            .level-row { gap: 20px; }
+            .member-card-new { width: 100%; max-width: 280px; }
+            .footer-container { flex-direction: column; gap: 35px; }
+            .footer-brand, .footer-nav-section, .footer-copyright { width: 100%; }
+            .profil-stats-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="logokkn.png" alt="Logo KKN">
+                    <span>KAPONAN MENGABDI 2026</span>
+                </a>
+            </div>
+            
+            <!-- NAV DESKTOP -->
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="tentang.html">Tentang</a></li>
+                <li><a href="profil.html">Profil Desa</a></li>
+                <li><a href="proker.html">Program Kerja</a></li>
+                <li><a href="struktur.html">Struktur</a></li>
+                <li><a href="galeri.html">Galeri</a></li>
+                <li><a href="#kontak-kami">Kontak</a></li>
+            </ul>
+
+            <!-- TOGGLE HAMBURGER MOBILE -->
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Open Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- SIDEBAR MOBILE -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="sidebar-mobile" id="sidebarMobile">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <img src="logokkn.png" alt="Logo KKN">
+                <span>KAPONAN 2026</span>
+            </div>
+            <button class="sidebar-close" id="sidebarClose" aria-label="Close Menu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <ul class="sidebar-links">
+            <li><a href="index.html" class="active"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="tentang.html"><i class="fas fa-info-circle"></i> Tentang</a></li>
+            <li><a href="profil.html"><i class="fas fa-map-marked-alt"></i> Profil Desa</a></li>
+            <li><a href="proker.html"><i class="fas fa-tasks"></i> Program Kerja</a></li>
+            <li><a href="struktur.html"><i class="fas fa-sitemap"></i> Struktur</a></li>
+            <li><a href="galeri.html"><i class="fas fa-images"></i> Galeri</a></li>
+            <li><a href="#kontak-kami" id="sidebarKontakLink"><i class="fas fa-envelope"></i> Kontak</a></li>
+        </ul>
+    </aside>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="hero-text-wrapper">
+            <div class="container hero-content">
+                <span class="sub-title text-yellow">Kuliah Kerja Nyata</span>
+                <h1>KKN UMBY 83<br>DUSUN KAPONAN 2026</h1>
+                <p>Bersama Mengabdi dan Membangun Masyarakat yang Lebih Baik</p>
+                <a href="#bagian-struktur" class="btn btn-yellow">Lihat Struktur Organisasi</a>
+            </div>
+        </div>
+        <div class="hero-image-wrapper">
+            <img src="af1.jpeg" alt="Background Kegiatan KKN" class="hero-img">
+        </div>
+    </header>
+
+    <!-- TENTANG KKN -->
+    <section id="tentang-kkn" class="section section-gray text-center">
+        <div class="container">
+            <span class="section-tag">Tentang KKN</span>
+            <h2 class="section-title">Apa itu KKN?</h2>
+            <div class="underline"></div>
+            <p class="section-desc max-w-md">
+                KKN (Kuliah Kerja Nyata) adalah salah satu program akademik di perguruan tinggi yang memberikan kesempatan kepada mahasiswa untuk mengabdikan diri kepada masyarakat dengan menerapkan ilmu pengetahuan, teknologi, dan keterampilan yang telah dipelajari selama perkuliahan.
+            </p>
+        </div>
+    </section>
+
+    <!-- FITUR BARU: PROFIL DESA -->
+    <section id="profil-desa" class="section text-center">
+        <div class="container">
+            <span class="section-tag">Mengenal Wilayah</span>
+            <h2 class="section-title">Profil Dusun Kaponan</h2>
+            <div class="underline"></div>
+            
+            <div class="profil-wrapper">
+                <div class="profil-text-box">
+                    <h3>Kondisi Demografis & Sosial</h3>
+                    <p style="color: #555; margin-bottom: 15px;">
+                        Dusun Kaponan merupakan sebuah wilayah asri yang terletak di daerah strategis dengan potensi sumber daya alam yang melimpah. Mayoritas masyarakat di dusun ini hidup berdampingan secara harmonis dengan memegang teguh nilai gotong royong kebudayaan setempat.
+                    </p>
+                    <p style="color: #555;">
+                        Pilar utama penggerak roda ekonomi di Dusun Kaponan bersumber dari sektor pertanian yang hingga kini terus berkembang menjadi komoditas unggulan wilayah.
+                    </p>
+                </div>
+                
+                <div class="profil-stats-grid">
+                    <div class="stat-card-desa">
+                        <i class="fas fa-users"></i>
+                        <h4>Masyarakat</h4>
+                        <p>Kental Nilai Swadaya & Gotong Royong</p>
+                    </div>
+                    <div class="stat-card-desa">
+                        <i class="fas fa-seedling"></i>
+                        <h4>Sektor Utama</h4>
+                        <p>Pertanian & Perkebunan</p>
+                    </div>
+                    <div class="stat-card-desa">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <h4>Geografis</h4>
+                        <p>Kawasan Subur Berudara Sejuk</p>
+                    </div>
+                    <div class="stat-card-desa">
+                        <i class="fas fa-mosque"></i>
+                        <h4>Budaya</h4>
+                        <p>Kegiatan Tradisi Berkelanjutan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FITUR BARU: PROGRAM KERJA -->
+    <section id="program-kerja" class="section section-gray text-center">
+        <div class="container">
+            <span class="section-tag">Pilar Pengabdian</span>
+            <h2 class="section-title">Program Kerja Utama</h2>
+            <div class="underline"></div>
+            <p class="section-desc max-w-md">
+                Rangkaian program strategis tim KKN 83 UMBY dirancang secara interdisipliner untuk membantu kemajuan Dusun Kaponan.
+            </p>
+            
+            <div class="proker-grid">
+                <!-- Proker 1 -->
+                <div class="proker-card">
+                    <div class="proker-icon-wrapper"><i class="fas fa-brain"></i></div>
+                    <h3>Pengenalan Emosi pada Anak</h3>
+                    <p>Mengedukasi anak untuk mengenali, mengekspresikan, dan mengelola emosi dalam kehidupan sehari-hari.</p>
+                </div>
+                <!-- Proker 2 -->
+                <div class="proker-card">
+                    <div class="proker-icon-wrapper"><i class="fas fa-hands-holding-child"></i></div>
+                    <h3>Edukasi Pola Asuh Positif bagi Orang Tua</h3>
+                    <p>Mengedukasi orang tua mengenai pola asuh positif untuk mendukung tumbuh kembang anak secara optimal.</p>
+                </div>
+                <!-- Proker 3 -->
+                <div class="proker-card">
+                    <div class="proker-icon-wrapper"><i class="fas fa-shield-halved"></i></div>
+                    <h3>Literasi Digital tentang Informasi Hoaks</h3>
+                    <p>Mengedukasi masyarakat dalam mengenali hoaks, memverifikasi informasi, dan bermedia digital secara bijak.</p>
+                </div>
+                <!-- Proker 4 -->
+                <div class="proker-card">
+                    <div class="proker-icon-wrapper"><i class="fas fa-bottle-droplet"></i></div>
+                    <h3>Pelatihan Pembuatan Pupuk Organik Cair (POC)</h3>
+                    <p>Mengedukasi masyarakat dalam mengolah limbah rumah tangga menjadi pupuk organik cair yang ramah lingkungan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STRUKTUR ORGANISASI -->
+    <section id="bagian-struktur" class="section text-center">
+        <div class="container">
+            <span class="section-tag">Struktur Organisasi</span>
+            <h2 class="section-title">Struktur Organisasi KKN 2026</h2>
+            <div class="underline"></div>
+
+            <div class="org-chart-new">
+                <div class="level-row">
+                    <div class="member-card-new">
+                        <img src="Fotomember/DPL.png" alt="Foto DPL" class="member-photo-frame">
+                        <div class="member-details">
+                            <span class="member-role-badge text-blue"><i class="fas fa-user-graduate"></i> DPL</span>
+                            <h4>Rani Dwi Lestari, S.sos., M.A.</h4>
+                            <p class="nim-text">Dosen Ilmu Komunikasi</p>
+                            <p class="prodi-text">Dosen Pembimbing Lapangan</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- LEVEL 1: KETUA -->
+                <div class="level-row">
+                    <div class="member-card-new">
+                        <img src="Fotomember/ketua.png" alt="Foto Ketua" class="member-photo-frame">
+                        <div class="member-details">
+                            <span class="member-role-badge text-blue"><i class="fas fa-user-tie"></i> KETUA</span>
+                            <h3>Muhammad Iqbal Assidik</h3>
+                            <p class="nim-text">230110034</p>
+                            <p class="prodi-text">Agroteknologi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LEVEL 2: SEKRETARIS & BENDAHARA -->
+                <div class="level-row">
+                    <div class="member-card-new">
+                        <img src="Fotomember/sekre.png" alt="Foto Sekretaris" class="member-photo-frame">
+                        <div class="member-details">
+                            <span class="member-role-badge text-blue"><i class="fas fa-file-alt"></i> SEKRETARIS</span>
+                            <h3>Steffy Asmi</h3>
+                            <p class="nim-text">230810469</p>
+                            <p class="prodi-text">Psikologi</p>
+                        </div>
+                    </div>
+                    <div class="member-card-new">
+                        <img src="Fotomember/bendahara.png" alt="Foto Bendahara" class="member-photo-frame">
+                        <div class="member-details">
+                            <span class="member-role-badge text-blue"><i class="fas fa-wallet"></i> BENDAHARA</span>
+                            <h3>Nadia Rahmawati</h3>
+                            <p class="meta-text nim-text">230810464</p>
+                            <p class="meta-text prodi-text">Psikologi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LEVEL 3: PDD & HUMAS -->
+                <div class="level-row">
+                    <div class="member-card-new">
+                        <img src="Fotomember/pdd1.png" alt="Foto PDD" class="member-photo-frame">
+                        <div class="member-details">
+                            <span class="member-role-badge text-blue"><i class="fas fa-camera"></i> PDD</span>
+                            <h3>Syifa karini fauzia</h3>
+                            <p class="nim-text">230510233</p>
+                            <p class="prodi-text">Manajemen</p>
+                        </div>
+                    </div>
+                    <div class="member-card-new">
+                        <img src="Fotomember/pdd2.png" alt="Foto PDD" class="member-photo-frame">
+                        <div class="member-details">
+                            <span class="member-role-badge text-blue"><i class="fas fa-camera"></i> PDD</span>
+                            <h3>Alfiani J</h3>
+                            <p class="nim-text">230810468</p>
+                            <p class="prodi-text">Psikologi</p>
+                        </div>
+                    </div>
+                    <div class="member-card-new">
+                        <img src="Fotomember/humas.png" alt="Foto Humas" class="member-photo-frame">
+                        <div class="member-details">
+                            <span class="member-role-badge text-blue"><i class="fas fa-bullhorn"></i> HUMAS</span>
+                            <h3>Hanung Arif Baskoro</h3>
+                            <p class="nim-text">231110149</p>
+                            <p class="prodi-text">Informatika</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LEVEL 4: PERKAP & ACARA -->
+                <div class="level-row">
+                    <div class="member-card-new">
+                        <img src="Fotomember/perkap1.png" alt="Foto Perkap" class="member-photo-frame">
+                        <div class="member-details">
+                            <span class="member-role-badge text-blue"><i class="fas fa-tools"></i> PERKAP</span>
+                            <h3>Arie Aditya Budi Tandie </h3>
+                            <p class="nim-text">230810479</p>
+                            <p class="prodi-text">Psikologi</p>
+                        </div>
+                    </div>
+                    <div class="member-card-new">
+                        <img src="Fotomember/perkap2.png" alt="Foto Perkap" class="member-photo-frame">
+                        <div class="member-details">
+                            <span class="member-role-badge text-blue"><i class="fas fa-tools"></i> PERKAP</span>
+                            <h3>Lintang Prakoso</h3>
+                            <p class="nim-text">230110041</p>
+                            <p class="prodi-text">Agroteknologi</p>
+                        </div>
+                    </div>
+                    <div class="member-card-new">
+                        <img src="Fotomember/acara1.png" alt="Foto Acara" class="member-photo-frame">
+                        <div class="member-details">
+                            <span class="member-role-badge text-blue"><i class="fas fa-calendar-day"></i> ACARA</span>
+                            <h3>Komang Priyanka</h3>
+                            <p class="nim-text">230810467</p>
+                            <p class="prodi-text">Psikologi</p>
+                        </div>
+                    </div>
+                    <div class="member-card-new">
+                        <img src="Fotomember/acara2.png" alt="Foto Acara" class="member-photo-frame">
+                        <div class="member-details">
+                            <span class="member-role-badge text-blue"><i class="fas fa-calendar-day"></i> ACARA</span>
+                            <h3>Alya Regita Sianturi</h3>
+                            <p class="nim-text">230710175</p>
+                            <p class="prodi-text">Ilmu Komunikasi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOKUMENTASI KEGIATAN -->
+    <section id="galeri-item" class="section text-center">
+        <div class="container">
+            <span class="section-tag">Galeri Kegiatan</span>
+            <h2 class="section-title">Dokumentasi Kegiatan</h2>
+            <div class="underline"></div>
+
+            <div class="grid-4">
+                <div class="galeri-item">
+                    <img src="Fotodokumentasi/survei.jpeg" alt="survei lokasi">
+                    <p class="galeri-desc">Survei Lokasi Posko KKN</p>
+                </div>
+                <div class="galeri-item">
+                    <img src="Fotodokumentasi/firstmeet.jpeg" alt="firstmeet">
+                    <p class="galeri-desc">First Meeting</p>
+                </div>
+                <div class="galeri-item">
+                    <img src="Fotodokumentasi/fotostudio1.JPG" alt="foto studio">
+                    <p class="galeri-desc">Foto Studio</p>
+                </div>
+                <div class="galeri-item">
+                    <img src="Fotodokumentasi/fotostudio2.JPG" alt="foto studio">
+                    <p class="galeri-desc">Foto Studio</p>
+                </div>
+            </div>
+
+            <a href="galeri.html" class="btn btn-blue mt-4">Lihat Dokumentasi Lainnya</a>
+        </div>
+    </section>
+
+    <!-- HUBUNGI KAMI -->
+    <section id="kontak-kami" class="section text-center">
+        <div class="container">
+            <span class="section-tag">Kontak Kami</span>
+            <h2 class="section-title">Hubungi Kami</h2>
+            <div class="underline"></div>
+    
+            <div class="kontak-grid-new">
+                <a href="https://www.instagram.com/kaponan_mengabdi" target="_blank" class="kontak-card-new">
+                    <div class="kontak-icon-new"><i class="fab fa-instagram"></i></div>
+                    <div class="kontak-info-text">
+                        <h4>Instagram</h4>
+                        <p>@kaponan_mengabdi</p>
+                    </div>
+                </a>
+    
+                <a href="https://www.tiktok.com/@kkn83_kaponan" target="_blank" class="kontak-card-new">
+                    <div class="kontak-icon-new"><i class="fab fa-tiktok"></i></div>
+                    <div class="kontak-info-text">
+                        <h4>Tiktok</h4>
+                        <p>@kkn83_kaponan</p>
+                    </div>
+                </a>
+    
+                <a href="mailto:kkn83umby@gmail.com" class="kontak-card-new">
+                    <div class="kontak-icon-new"><i class="far fa-envelope"></i></div>
+                    <div class="kontak-info-text">
+                        <h4>Email</h4>
+                        <p>kknkelompok83umby@gmail.com</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-complex">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <img src="logokkn.png" alt="Logo KKN Universitas" class="footer-logo">
+                <div class="footer-brand-text">
+                    <h3>KAPONAN MENGABDI 2026</h3>
+                    <p>Bersama Mengabdi dan Membangun Masyarakat yang Lebih Baik</p>
+                </div>
+            </div>
+            <div class="footer-nav-section">
+                <h4>Navigasi</h4>
+                <div class="footer-links-grid">
+                    <a href="index.html">Home</a>
+                    <a href="tentang.html">Tentang</a>
+                    <a href="profil.html">Profil Desa</a>
+                    <a href="proker.html">Program Kerja</a>
+                    <a href="struktur.html">Struktur</a>
+                    <a href="galeri.html">Galeri</a>
+                    <a href="index.html#kontak-kami">Kontak</a>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <h4>&copy; KKN 83 Universitas Mercu Buana Yogyakarta</h4>
+                <p>Dusun Kaponan 2026</p>
+                <p>All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT JAVASCRIPT UNTUK SIDEBAR MOBILE -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileToggle = document.getElementById('mobileToggle');
+            const sidebarClose = document.getElementById('sidebarClose');
+            const sidebarMobile = document.getElementById('sidebarMobile');
+            const sidebarOverlay = document.getElementById('sidebarOverlay');
+            const sidebarKontakLink = document.getElementById('sidebarKontakLink');
+
+            function openSidebar() {
+                sidebarMobile.classList.add('active');
+                sidebarOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeSidebar() {
+                sidebarMobile.classList.remove('active');
+                sidebarOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            mobileToggle.addEventListener('click', openSidebar);
+            sidebarClose.addEventListener('click', closeSidebar);
+            sidebarOverlay.addEventListener('click', closeSidebar);
+
+            if (sidebarKontakLink) {
+                sidebarKontakLink.addEventListener('click', closeSidebar);
+            }
+        });
+    </script>
+</body>
+</html>
